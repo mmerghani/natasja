@@ -1,0 +1,8 @@
+# Local tooling and caches
+node_modules/
+.wrangler/
+.freebuff/
+.cloud-attachments/
+
+# OS files
+.DS_Store

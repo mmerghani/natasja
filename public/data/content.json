@@ -1,0 +1,73 @@
+{
+  "news": [
+    {
+      "title": "NATASJA FOR ALTID",
+      "date": "04/09/2025",
+      "episode": "Episode 1: Friends for Life",
+      "text": "Teenagers Karen and Natasja meet by chance at a festival in the early 90s and become inseparable. Natasja introduces Karen to Christiania and the music scene in Copenhagen. They start the band No Name Requested and at the same time receive a wild offer that changes their musical destiny. 17 years after Natasja's tragic death, Karen is still grieving.",
+      "image": null
+    },
+    {
+      "title": "NATASJA FOR ALTID",
+      "date": "12.09.2025",
+      "episode": "Episode 2: Heads Up",
+      "text": "Natasja has served a sentence for hashish smuggling and decides to take a new path. She embarks on training as a jockey, but a serious riding accident puts an end to her professional career. Instead, her meeting with Pharfar becomes the beginning of a new musical adventure. In the present, Karen travels to Jamaica to reconcile with the past that haunts her.",
+      "image": "/images/news/news-2.jpg"
+    },
+    {
+      "title": "NATASJA FOR ALTID",
+      "date": "24/09/2025",
+      "episode": "Episode 3: Success and misfortune",
+      "text": "Natasja's success explodes. Everything she has ever dreamed of is suddenly within reach, but can she manage the success? In Jamaica, Karen gets the opportunity to face the past and meet the man who was driving the car on the night of the accident. Back in Denmark, she meets with Natasja's mother, Kirstine, for an honest talk about the traumatic loss they both carry.",
+      "image": "/images/news/news-1.jpg"
+    }
+  ],
+  "gallery": [
+    { "src": "/images/gallery/gallery-1.jpg", "alt": "Natasja musical poster" },
+    { "src": "/images/gallery/gallery-2.jpg", "alt": "Natasja musical" },
+    { "src": "/images/gallery/gallery-3.jpg", "alt": "Natasja musical" },
+    { "src": "/images/gallery/gallery-4.jpg", "alt": "Natasja musical" },
+    { "src": "/images/gallery/gallery-5.jpg", "alt": "Natasja musical" },
+    { "src": "/images/gallery/gallery-6.jpg", "alt": "Natasja musical" },
+    { "src": "/images/gallery/gallery-7.jpg", "alt": "Natasja musical" },
+    { "src": "/images/gallery/gallery-8.jpg", "alt": "Natasja musical" },
+    { "src": "/images/gallery/gallery-9.jpg", "alt": "Natasja musical" }
+  ],
+  "shows": [],
+  "foundation": [
+    {
+      "slug": "natasja-memorial-50-ar",
+      "title": "Natasja Memorial 50 år",
+      "type": "Memorial event",
+      "date": "June 2025",
+      "location": "Christiania, Copenhagen, Denmark",
+      "image": "/images/portfolio/memorial-50.jpg",
+      "gallery": [],
+      "text": "NATASJA 50 IS – A VOICE FOREVER – MEMORIAL CONCERT ❤️💛💚 In 2024 Natasja would have turned 50 and we marked this milestone with an unforgettable memorial concert in Den Grå Hal. Some of the greatest Danish and international reggae- and dancehall artists gathered to pay tribute to Natasja's musical legacy and celebrate her timeless energy. Let's celebrate Natasja, her music and the love she left us with."
+    },
+    {
+      "slug": "support-to-reggae-artist-and-new-talent",
+      "title": "Support to reggae artist and new talent",
+      "type": "Support",
+      "date": "04/09/2025",
+      "location": "Copenhagen, Denmark",
+      "image": "/images/portfolio/support-1.jpg",
+      "gallery": [
+        "/images/portfolio/support-2.jpg",
+        "/images/portfolio/support-3.jpg",
+        "/images/portfolio/support-4.jpg"
+      ],
+      "text": "Introducing the Natasja 2 project: Today we honor three musicians with the Natasja grant, providing them with 10,000 kr each to support their musical journey. This tribute reflects our belief in their courage, vulnerability, and love for music, embodying the ethos of Natasja herself as a guiding light for aspiring talents."
+    },
+    {
+      "slug": "hurricane-melissa-jamaica",
+      "title": "Hurricane Melissa Jamaica",
+      "type": "Donation and charity",
+      "date": "",
+      "location": "Jamaica",
+      "image": "/images/portfolio/hurricane-melissa.jpg",
+      "gallery": [],
+      "text": "This project showcases images related to donation and charity, featuring a person holding a donation sign with supplies on a table."
+    }
+  ]
+}

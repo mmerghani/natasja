@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0b0b0b"/>
+  <rect x="0" y="56" width="21" height="8" fill="#2aa363"/>
+  <rect x="21" y="56" width="22" height="8" fill="#f2b33d"/>
+  <rect x="43" y="56" width="21" height="8" fill="#e23a2e"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="44" font-weight="700" fill="#f3ead8">N</text>
+</svg>
