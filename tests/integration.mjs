@@ -363,6 +363,7 @@ async function run() {
   const mockSession = (await mock(`/__session?id=${paidSessionId}`)).data;
   assert.equal(mockSession.amount_total, 2 * 14900 + 4900);
   assert.equal(mockSession._form["automatic_tax[enabled]"], "true");
+  assert.equal(mockSession._form["adaptive_pricing[enabled]"], "false");
   assert.equal(mockSession._form["line_items[0][price_data][tax_behavior]"], "inclusive");
   assert.equal(mockSession._form["line_items[0][price_data][product_data][tax_code]"], "txcd_99999999");
   assert.equal(mockSession._form["billing_address_collection"], "required");

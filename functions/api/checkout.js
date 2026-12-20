@@ -229,6 +229,8 @@ export async function onRequestPost(context) {
       mode: "payment",
       line_items: lineItems,
       automatic_tax: { enabled: true },
+      // Prices are set in DKK. Turn off Stripe Adaptive Pricing so customers are not shown SEK or other currencies.
+      adaptive_pricing: { enabled: false },
       billing_address_collection: "required",
       shipping_address_collection: { allowed_countries: ALLOWED_COUNTRIES },
       shipping_options: [

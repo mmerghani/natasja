@@ -10,7 +10,7 @@ Official website of Natasja Saad (1974–2007) and the Estate of Natasja Saad. I
 ## What is in the shop system
 
 - **Storefront:** `shop.html`, `product.html`, `checkout.html`, `order-success.html` and `app.js` read products and stock from the API. Sizes have their own stock. Checkout redirects to Stripe's secure payment page. The bag is stored in the browser (`natasja_cart_v2`).
-- **Payments:** Stripe Checkout with Stripe Tax (`automatic_tax`, inclusive VAT, physical goods and book tax codes, shipping tax code). Stock is held for about 30 minutes when checkout starts. Webhooks and a success-page check mark orders paid. Refunds are made in the Stripe Dashboard and shown in the admin.
+- **Payments:** Stripe Checkout with Stripe Tax (`automatic_tax`, inclusive VAT, physical goods and book tax codes, shipping tax code). Stripe Adaptive Pricing is off (`adaptive_pricing.enabled: false`), so customers always see and pay in DKK. Stock is held for about 30 minutes when checkout starts. Webhooks and a success-page check mark orders paid. Refunds are made in the Stripe Dashboard and shown in the admin.
 - **Admin:** React-Admin app in `admin/`, built to `public/admin/` (git-ignored). Log in with a 6-digit code sent by Resend. Owner and helpers are listed in `ADMIN_EMAILS`. Screens: Dashboard, Products (details, photo upload with automatic WebP resize, single or multi-size stock, categories such as Caps and Mugs), Orders (filters, note, cancel hold, mark shipped, return to stock, CSV export), Analytics (sales and visits), Settings (shipping, limits, alert email, shop pause switch).
 - **Images:** seeded products use `/images/products/...`; new uploads go to R2 under `products/...` and are served at `/media/products/...` with long cache.
 - **Analytics:** cookie-free daily counters in D1 (`stats_daily`) for page and product views. No cookies, IPs or personal data are stored.
@@ -93,7 +93,11 @@ It checks 33 behaviours: email-code login, admin CRUD and uploads, tracking, sto
 
 ## Secrets and environment
 
-Secrets live in Cloudflare Pages secrets for project `natasja` and in local `.dev.vars` (both outside git). Values never go into chat or commits.
+True secrets live in Cloudflare Pages secrets for project `natasja` and in local `.dev.vars` (both outside git). Values never go into chat or commits. Plain settings live in `wrangler.jsonc` and deploy with the site.
+
+A name cannot be both a Cloudflare secret and a `wrangler.jsonc` variable: Pages rejects the deploy with `Binding name '...' already in use`. Keep the split below.
+
+**Cloudflare secrets (pushed from `.dev.vars` by `npm run secrets:push`)**
 
 | Name | What it is |
 |---|---|
@@ -101,19 +105,25 @@ Secrets live in Cloudflare Pages secrets for project `natasja` and in local `.de
 | `STRIPE_WEBHOOK_SECRET` | Signing secret (`whsec_...`) of the webhook endpoint for this site (different for sandbox and live) |
 | `RESEND_API_KEY` | Resend API key (`re_...`) for admin login codes and order alerts |
 | `ADMIN_SESSION_SECRET` | Long random value (for example `openssl rand -hex 32`) for signing admin sessions |
-| `ADMIN_EMAILS` | Comma list of allowed admin emails (owner and helpers) |
-| `RESEND_FROM` | Sender: `Natasja Shop <onboarding@resend.dev>` until `natasjasaad.dk` is verified in Resend, then `shop@natasjasaad.dk` |
-| `NOTIFY_EMAIL` | Inbox for new-order alerts (default `nadirjrsaad@gmail.com`) |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys. Test keys are in `wrangler.jsonc`; replace with real keys before live |
-| `SITE_URL` | Optional base URL for links in alert emails (defaults to the request host) |
 
-After editing `.dev.vars`, push the values to Cloudflare:
+After editing `.dev.vars`, push the secrets and deploy:
 
 ```sh
-bash scripts/push-secrets.sh
+npm run secrets:push
+npm run deploy
 ```
 
-The script uploads only the known secret names, skips empty/placeholder values and local-only flags, and prints names only.
+The script uploads only the four secret names above, skips empty/placeholder values and the local mock Stripe values, and prints names only. A deploy is needed before the live functions use the new values. Local values in `.dev.vars` for the plain settings below override `wrangler.jsonc` only when you run `npm run dev:site`.
+
+**Plain settings in `wrangler.jsonc` (deployed with `npm run deploy`; not secrets)**
+
+| Name | What it is |
+|---|---|
+| `ADMIN_EMAILS` | Comma list of allowed admin emails (owner and helpers) |
+| `RESEND_FROM` | Sender: `Natasja Shop <onboarding@resend.dev>` until `natasjasaad.dk` is verified in Resend, then `Natasja Shop <shop@natasjasaad.dk>` |
+| `NOTIFY_EMAIL` | Inbox for new-order alerts (default `nadirjrsaad@gmail.com`; the admin Settings page can override it in the database) |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys. The current values are Cloudflare's test keys; replace them with real keys before live and redeploy |
+| `SITE_URL` | Optional environment value for links in alert emails (defaults to the request host; add it in `wrangler.jsonc` or the Cloudflare dashboard if needed) |
 
 ### First-time Cloudflare setup for the test site
 
@@ -125,12 +135,12 @@ The script uploads only the known secret names, skips empty/placeholder values a
 
 2. **Admin session secret:** generate one and add it to `.dev.vars` (`ADMIN_SESSION_SECRET=...`), then push secrets.
 
-3. **Resend:** create the free account with `nadirjrsaad@gmail.com` as owner, create an API key, and put `RESEND_API_KEY=re_...` in `.dev.vars`. Until `natasjasaad.dk` is verified in Resend, `onboarding@resend.dev` can send only to that owner inbox. Helpers can sign in only after the domain is verified and `shop@natasjasaad.dk` (or another verified sender) is set in `RESEND_FROM`.
+3. **Resend:** create the free account with `nadirjrsaad@gmail.com` as owner, create an API key, and put `RESEND_API_KEY=re_...` in `.dev.vars`. Until `natasjasaad.dk` is verified in Resend, `onboarding@resend.dev` can send only to that owner inbox. Helpers can sign in only after the domain is verified and `shop@natasjasaad.dk` (or another verified sender) is set in `RESEND_FROM` in `wrangler.jsonc`. To add helpers, edit `ADMIN_EMAILS` in `wrangler.jsonc` and redeploy.
 
 4. **Stripe sandbox:**
    - In the Stripe Dashboard (test mode), copy the secret key (`sk_test_...`) into `.dev.vars` as `STRIPE_SECRET_KEY`.
-   - Activate Stripe Tax: set the head-office origin address, add your tax registrations, set the default tax behavior to inclusive. Check registrations with your bookkeeper; this site does not give tax advice.
-   - Turn on receipts for successful payments.
+   - Activate Stripe Tax: set the head-office origin address, add your tax registrations, set the default tax behavior to inclusive. Check registrations with your bookkeeper; this site does not give tax advice. Until a head office and at least one active registration exist, Stripe Tax calculates 0 kr VAT and the success page shows `VAT included 0,00 kr` even though prices include VAT.
+   - Turn on receipts for successful payments in Stripe Dashboard → Settings → Emails (for example the "Successful payments" toggle). Without it, Stripe does not email a receipt to the customer.
    - Create the webhook and save its signing secret to `.dev.vars`:
 
      ```sh
@@ -141,7 +151,7 @@ The script uploads only the known secret names, skips empty/placeholder values a
    - Push secrets and deploy:
 
      ```sh
-     bash scripts/push-secrets.sh
+     npm run secrets:push
      npm run deploy
      ```
 
@@ -166,9 +176,9 @@ This builds the admin into `public/admin/` and deploys `public/` with `functions
    npx wrangler d1 execute natasja-shop --remote --file=scripts/reset-shop-data.sql
    ```
 
-3. Verify `natasjasaad.dk` in Resend and set `RESEND_FROM="Natasja Shop <shop@natasjasaad.dk>"` in `.dev.vars`.
-4. Create a real Turnstile widget for `natasjasaad.dk` and `natasja.pages.dev`, and put its keys in `.dev.vars`.
-5. Create a live Stripe webhook for `https://natasjasaad.dk/api/stripe/webhook` (`npm run stripe:webhook -- --url=https://natasjasaad.dk/api/stripe/webhook --yes` after switching `STRIPE_SECRET_KEY` to `sk_live_...`), then push secrets.
+3. Verify `natasjasaad.dk` in Resend and set `RESEND_FROM` to `"Natasja Shop <shop@natasjasaad.dk>"` in `wrangler.jsonc`.
+4. Create a real Turnstile widget for `natasjasaad.dk` and `natasja.pages.dev`, replace `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in `wrangler.jsonc`, and add helper emails to `ADMIN_EMAILS` there.
+5. Create a live Stripe webhook for `https://natasjasaad.dk/api/stripe/webhook` (`npm run stripe:webhook -- --url=https://natasjasaad.dk/api/stripe/webhook --yes` after switching `STRIPE_SECRET_KEY` in `.dev.vars` to `sk_live_...`), then run `npm run secrets:push` and `npm run deploy`.
 6. Optional extra layer: create Cloudflare Access applications for `/admin` and `/api/admin` on `natasjasaad.dk` and `www.natasjasaad.dk` (one-time PIN, allow the same emails). The built-in email-code login stays active.
 7. Deploy with live keys, pause the shop in Settings, make one small real order and refund it, then open the shop.
 8. Point `natasjasaad.dk` at Cloudflare Pages once the domain is active (nameservers `howard.ns.cloudflare.com` and `isla.ns.cloudflare.com` at Simply.com, then attach the custom domain in Pages).

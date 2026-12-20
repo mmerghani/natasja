@@ -64,7 +64,7 @@ try {
   if (matches.length && !replace) {
     console.log(`A webhook for this URL already exists (${matches.map((m) => m.id).join(", ")}).`);
     console.log("Stripe shows the signing secret only once. To make a new one, run again with --replace.");
-    console.log("Then put the new secret in .dev.vars as STRIPE_WEBHOOK_SECRET and run scripts/push-secrets.sh.");
+    console.log("Then put the new secret in .dev.vars as STRIPE_WEBHOOK_SECRET and run: npm run secrets:push && npm run deploy");
     process.exit(0);
   }
   for (const m of matches) {
@@ -80,7 +80,7 @@ try {
   setEnvValue("STRIPE_WEBHOOK_SECRET", endpoint.secret);
   console.log(`Created webhook ${endpoint.id}.`);
   console.log("Saved STRIPE_WEBHOOK_SECRET to .dev.vars (value hidden).");
-  console.log("Next: bash scripts/push-secrets.sh");
+  console.log("Next: npm run secrets:push && npm run deploy");
 } catch (err) {
   console.error("Stripe webhook setup failed:", err?.message || err);
   process.exit(1);

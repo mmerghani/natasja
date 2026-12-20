@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Push secrets from .dev.vars to the Cloudflare Pages project "natasja".
+# Push the true secrets from .dev.vars to the Cloudflare Pages project "natasja".
 # Never prints values. Local-only test flags are skipped.
+#
+# Plain settings (ADMIN_EMAILS, NOTIFY_EMAIL, RESEND_FROM, TURNSTILE_SITE_KEY,
+# TURNSTILE_SECRET_KEY) live in wrangler.jsonc and deploy with the site. Do not
+# store them as Cloudflare secrets with the same names: Pages rejects the
+# deploy with "Binding name '...' already in use".
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -17,12 +22,6 @@ ALLOWED_KEYS=(
   STRIPE_WEBHOOK_SECRET
   RESEND_API_KEY
   ADMIN_SESSION_SECRET
-  ADMIN_EMAILS
-  NOTIFY_EMAIL
-  RESEND_FROM
-  TURNSTILE_SITE_KEY
-  TURNSTILE_SECRET_KEY
-  SITE_URL
 )
 
 get_value() {
@@ -50,5 +49,5 @@ for key in "${ALLOWED_KEYS[@]}"; do
   pushed=$((pushed + 1))
 done
 
-echo "Done. Pushed $pushed value(s) to Cloudflare Pages project '$PROJECT'."
-echo "The deployment picks up new secrets on the next request; redeploy if a value does not change."
+echo "Done. Pushed $pushed secret(s) to Cloudflare Pages project '$PROJECT'."
+echo "Next: run 'npm run deploy' so the live functions pick up new secret values."
