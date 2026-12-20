@@ -1,0 +1,374 @@
+/* Natasja Shop Admin — global refinements */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #f3ead8;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+/* React-Admin layout chrome */
+.RaLayout-root,
+.RaLayout-appFrame,
+.RaLayout-contentWithSidebar,
+.RaLayout-content,
+#main-content {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+
+.RaLayout-root {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.RaLayout-appFrame {
+  margin-top: 64px !important;
+  width: 100%;
+}
+
+#main-content {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.RaAppBar-appBar {
+  background: rgba(11, 11, 11, 0.92) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(243, 234, 216, 0.12);
+  box-shadow: none !important;
+  color: #f3ead8 !important;
+}
+
+.RaAppBar-appBar .MuiToolbar-root {
+  min-height: 64px;
+  padding-inline: 16px;
+}
+
+.RaAppBar-title {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif !important;
+  font-size: 1.18rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  color: #f3ead8;
+}
+
+.RaSidebar-fixed {
+  top: 64px !important;
+  height: calc(100vh - 64px) !important;
+}
+
+.RaSidebar-paper {
+  top: 64px !important;
+  height: calc(100vh - 64px) !important;
+}
+
+.RaSidebar-fixed::before,
+.RaSidebar-paper::before {
+  display: none;
+}
+
+.RaLayout-content {
+  padding: 0 !important;
+}
+
+#main-content {
+  min-width: 0;
+}
+
+.RaMenuItemLink-root {
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Slim scrollbars for horizontal tables */
+.ns-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 234, 216, 0.22) transparent;
+}
+
+.ns-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.ns-scroll::-webkit-scrollbar-thumb {
+  background: rgba(243, 234, 216, 0.2);
+  border-radius: 999px;
+}
+
+/* Login */
+.ns-login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: #0b0b0b;
+  width: 100%;
+  max-width: 100vw;
+}
+
+.ns-login > * {
+  min-width: 0;
+}
+
+.ns-login-art {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  min-height: 100vh;
+  border-right: 1px solid rgba(243, 234, 216, 0.12);
+  background:
+    linear-gradient(180deg, rgba(11, 11, 11, 0.35) 0%, rgba(11, 11, 11, 0.72) 48%, rgba(11, 11, 11, 0.97) 100%),
+    linear-gradient(90deg, rgba(11, 11, 11, 0.55), rgba(11, 11, 11, 0.1)),
+    url('/images/site/portrait.jpg') 62% 28% / cover no-repeat;
+}
+
+.ns-login-art-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.ns-tricolor {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #2aa363 0 33.33%, #f2b33d 33.33% 66.66%, #e23a2e 66.66% 100%);
+}
+
+.ns-login-art .ns-tricolor {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.ns-login-art-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+
+.ns-login-art h1 {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  margin: 0 0 16px;
+  color: #f3ead8;
+}
+
+.ns-login-art h1 span {
+  color: #f2b33d;
+}
+
+.ns-login-art p {
+  color: #d5cab6;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 440px;
+}
+
+.ns-login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  padding: 40px 28px;
+  background:
+    radial-gradient(700px 380px at 85% 8%, rgba(242, 179, 61, 0.08), transparent 65%),
+    #0b0b0b;
+}
+
+.ns-login-card {
+  width: 100%;
+  max-width: 430px;
+  min-width: 0;
+}
+
+.ns-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f2b33d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ns-eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: #f2b33d;
+}
+
+.ns-login-card h2 {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 2.1rem;
+  line-height: 1.05;
+  margin: 14px 0 10px;
+}
+
+.ns-login-card > p {
+  color: #b9ad97;
+  line-height: 1.6;
+  margin: 0 0 26px;
+}
+
+.ns-code-input input {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif !important;
+  font-size: 1.9rem !important;
+  letter-spacing: 0.35em !important;
+  text-align: center;
+  padding-block: 8px !important;
+}
+
+.ns-link-button {
+  background: none;
+  border: 0;
+  color: #f2b33d;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ns-link-button:hover {
+  color: #ffd27a;
+}
+
+.ns-link-button:disabled {
+  color: #776d5d;
+  cursor: default;
+}
+
+/* Tables in admin pages */
+.ns-table-wrap {
+  border: 1px solid rgba(243, 234, 216, 0.12);
+  border-radius: 12px;
+  background: #171512;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ns-row-clickable {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.ns-row-clickable:hover {
+  background: rgba(243, 234, 216, 0.035);
+}
+
+/* Image drop zone */
+.ns-dropzone {
+  border: 1.5px dashed rgba(243, 234, 216, 0.28);
+  border-radius: 12px;
+  background: rgba(11, 11, 11, 0.4);
+  padding: 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  outline: none;
+}
+
+.ns-dropzone:hover,
+.ns-dropzone:focus-visible,
+.ns-dropzone.dragging {
+  border-color: #f2b33d;
+  background: rgba(242, 179, 61, 0.06);
+}
+
+.ns-dropzone.dragging {
+  background: rgba(242, 179, 61, 0.1);
+}
+
+/* Recharts polish */
+.recharts-cartesian-axis-tick-value {
+  fill: #8d8270;
+}
+
+.recharts-default-tooltip {
+  color: #f3ead8 !important;
+}
+
+/* Range buttons */
+.ns-range-group .MuiToggleButton-root {
+  border-color: rgba(243, 234, 216, 0.2);
+  color: #b9ad97;
+  padding: 6px 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ns-range-group .MuiToggleButton-root.Mui-selected {
+  background: #f2b33d;
+  color: #0b0b0b;
+  border-color: #f2b33d;
+}
+
+.ns-range-group .MuiToggleButton-root.Mui-selected:hover {
+  background: #ffc552;
+}
+
+@media (max-width: 900px) {
+  .ns-login {
+    grid-template-columns: 1fr;
+  }
+
+  .ns-login-art {
+    min-height: 240px;
+    padding: 30px 24px 24px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(243, 234, 216, 0.12);
+  }
+
+  .ns-login-art h1 {
+    font-size: 2.4rem;
+  }
+
+  .ns-login-art p {
+    display: none;
+  }
+
+  .ns-login-panel {
+    padding: 30px 20px 48px;
+    align-items: flex-start;
+  }
+}

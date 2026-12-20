@@ -1,0 +1,38 @@
+{
+  "name": "natasja-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official Natasja Saad site and shop",
+  "scripts": {
+    "dev:site": "npx wrangler pages dev public --port 8788",
+    "dev:admin": "vite --config admin/vite.config.js",
+    "dev:mock": "node tests/mock-stripe.mjs",
+    "build:admin": "vite build --config admin/vite.config.js",
+    "deploy": "npm run build:admin && npx wrangler pages deploy public --project-name natasja --branch main",
+    "db:migrate:local": "npx wrangler d1 migrations apply natasja-shop --local",
+    "db:migrate": "npx wrangler d1 migrations apply natasja-shop --remote",
+    "db:seed:local": "npx wrangler d1 execute natasja-shop --local --file=migrations/0002_seed.sql",
+    "db:seed": "npx wrangler d1 execute natasja-shop --remote --file=migrations/0002_seed.sql",
+    "secrets:push": "bash scripts/push-secrets.sh",
+    "stripe:webhook": "node scripts/stripe-webhook.mjs",
+    "backup": "bash scripts/backup.sh",
+    "test": "npm run test:integration",
+    "test:integration": "node tests/integration.mjs"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "react": "^19.3.1",
+    "react-admin": "^5.15.9",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

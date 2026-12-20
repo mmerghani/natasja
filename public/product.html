@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script src="/init.js"></script>
 </head>
 <body data-page="product">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +40,7 @@
   <main id="main">
     <section class="section" style="padding-top:56px">
       <div class="wrap">
+        <div class="notice-stack" id="product-notices" role="status" aria-live="polite" hidden></div>
         <div class="product-detail" id="product-detail">
           <div class="empty-state">Loading product…</div>
         </div>

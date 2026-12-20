@@ -4,5 +4,16 @@ node_modules/
 .freebuff/
 .cloud-attachments/
 
+# Secrets (never commit)
+.dev.vars
+.env
+.env.*
+
+# Built admin app (built on deploy)
+public/admin/
+
+# Local database backups
+backups/
+
 # OS files
 .DS_Store

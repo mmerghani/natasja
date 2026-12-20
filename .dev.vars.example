@@ -1,0 +1,33 @@
+# Copy this file to .dev.vars for local testing. Never commit .dev.vars.
+# Get these values from your own dashboards. Do not paste them in chat.
+# Push these values to Cloudflare with: npm run secrets:push
+
+# Stripe sandbox: https://dashboard.stripe.com/test/apikeys
+STRIPE_SECRET_KEY=sk_test_...
+# Set by `npm run stripe:webhook` (or copy it from the Stripe Dashboard webhook page)
+STRIPE_WEBHOOK_SECRET=whsec_...
+
+# Resend: https://resend.com/api-keys
+RESEND_API_KEY=re_...
+
+# Admin login (use a long random value, for example: openssl rand -hex 32)
+ADMIN_SESSION_SECRET=change-me-to-a-long-random-string
+ADMIN_EMAILS=nadirjrsaad@gmail.com
+
+# Order alert inbox and sender. Until natasjasaad.dk is verified in Resend,
+# onboarding@resend.dev can send only to the Resend account owner.
+NOTIFY_EMAIL=nadirjrsaad@gmail.com
+RESEND_FROM="Natasja Shop <onboarding@resend.dev>"
+
+# Turnstile test keys (always pass). Replace with real keys before live.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Optional: base URL for links in alert emails (defaults to the request host).
+# SITE_URL=https://natasja.pages.dev
+
+# Local testing only (never push; scaled to 0 on the test deployment):
+# DEV_ACCESS_BYPASS=1
+# STRIPE_API_HOST=127.0.0.1
+# STRIPE_API_PORT=12111
+# STRIPE_API_PROTOCOL=http

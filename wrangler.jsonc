@@ -2,5 +2,26 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "natasja",
   "compatibility_date": "2026-12-18",
-  "pages_build_output_dir": "public"
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "natasja-shop",
+      "database_id": "0d0bd63c-fa74-4e79-9b91-34e2e38f1d1a"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "natasja-media"
+    }
+  ],
+  "vars": {
+    "RESEND_FROM": "Natasja Shop <onboarding@resend.dev>",
+    "NOTIFY_EMAIL": "nadirjrsaad@gmail.com",
+    "ADMIN_EMAILS": "nadirjrsaad@gmail.com",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA"
+  }
 }
