@@ -137,7 +137,7 @@ export async function requestLoginCode(env, db, rawEmail) {
         ok: false,
         status: 502,
         code: "email_failed",
-        message: "Could not send the sign-in email. Check the Resend key and sender address.",
+        message: "Could not send the sign-in email to this address yet. The shop owner must finish the email sender setup in Resend, then try again.",
       };
     }
     return { ok: true, status: 200, data: { ok: true, message: "We sent a 6-digit code to your email." } };

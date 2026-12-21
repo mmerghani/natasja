@@ -177,7 +177,7 @@ This builds the admin into `public/admin/` and deploys `public/` with `functions
    ```
 
 3. Verify `natasjasaad.dk` in Resend and set `RESEND_FROM` to `"Natasja Shop <shop@natasjasaad.dk>"` in `wrangler.jsonc`.
-4. Create a real Turnstile widget for `natasjasaad.dk` and `natasja.pages.dev`, replace `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in `wrangler.jsonc`, and add helper emails to `ADMIN_EMAILS` there.
+4. Create a real Turnstile widget for `natasjasaad.dk` and `natasja.pages.dev`, replace `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in `wrangler.jsonc`, and add any other helper emails to `ADMIN_EMAILS` there.
 5. Create a live Stripe webhook for `https://natasjasaad.dk/api/stripe/webhook` (`npm run stripe:webhook -- --url=https://natasjasaad.dk/api/stripe/webhook --yes` after switching `STRIPE_SECRET_KEY` in `.dev.vars` to `sk_live_...`), then run `npm run secrets:push` and `npm run deploy`.
 6. Optional extra layer: create Cloudflare Access applications for `/admin` and `/api/admin` on `natasjasaad.dk` and `www.natasjasaad.dk` (one-time PIN, allow the same emails). The built-in email-code login stays active.
 7. Deploy with live keys, pause the shop in Settings, make one small real order and refund it, then open the shop.
