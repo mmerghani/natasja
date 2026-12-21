@@ -4,7 +4,7 @@ import { dayKey, fail, methodNotAllowed, readJson } from "../_lib/http.js";
 
 const PAGE_KEYS = new Set([
   "home", "news", "music", "shop", "gallery", "bio", "contact",
-  "foundation", "shows", "checkout", "product", "success",
+  "foundation", "shows", "checkout", "product", "success", "privacy",
 ]);
 
 const BOT_RE = /bot|crawler|spider|crawlat|bingpreview|facebookexternalhit|slurp|headless|curl|wget|python-requests|monitor|uptime/i;

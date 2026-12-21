@@ -1386,6 +1386,50 @@ p { margin: 0 0 1.1em; }
   border-bottom-color: var(--gold);
 }
 
+/* ---------- Legal / privacy ---------- */
+.legal-card {
+  max-width: 820px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.legal-updated {
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+.legal-card h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  margin: 34px 0 10px;
+}
+
+.legal-card p {
+  color: #ddd3c1;
+  margin-bottom: 1em;
+}
+
+.legal-card p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-card a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 179, 61, 0.45);
+  text-underline-offset: 3px;
+}
+
+.legal-card a:hover {
+  color: var(--cream);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -1448,6 +1492,11 @@ p { margin: 0 0 1.1em; }
   padding-top: 22px;
   font-size: 0.8rem;
   color: #8d8270;
+}
+
+.footer-bottom a:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 /* ---------- Toast ---------- */

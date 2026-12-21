@@ -141,6 +141,7 @@ The script uploads only the four secret names above, skips empty/placeholder val
    - In the Stripe Dashboard (test mode), copy the secret key (`sk_test_...`) into `.dev.vars` as `STRIPE_SECRET_KEY`.
    - Activate Stripe Tax: set the head-office origin address, add your tax registrations, set the default tax behavior to inclusive. Check registrations with your bookkeeper; this site does not give tax advice. Until a head office and at least one active registration exist, Stripe Tax calculates 0 kr VAT and the success page shows `VAT included 0,00 kr` even though prices include VAT.
    - Turn on receipts for successful payments in Stripe Dashboard → Settings → Emails (for example the "Successful payments" toggle). Without it, Stripe does not email a receipt to the customer.
+   - In Stripe Dashboard → Settings → Business → Business details → Public details, set the privacy policy URL to <https://natasjasaad.dk/privacy> (or <https://natasja.pages.dev/privacy> while testing on the sandbox address). The page is `public/privacy.html` and it is linked in the footer of every site page.
    - Create the webhook and save its signing secret to `.dev.vars`:
 
      ```sh
