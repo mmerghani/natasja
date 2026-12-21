@@ -20,7 +20,7 @@
   "vars": {
     "RESEND_FROM": "Natasja Shop <onboarding@resend.dev>",
     "NOTIFY_EMAIL": "nadirjrsaad@gmail.com",
-    "ADMIN_EMAILS": "nadirjrsaad@gmail.com",
+    "ADMIN_EMAILS": "nadirjrsaad@gmail.com,mmerghani.kh@gmail.com",
     "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
     "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA"
   }
